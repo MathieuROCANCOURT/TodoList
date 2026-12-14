@@ -25,4 +25,8 @@ public class CategoryService {
     Category saveCategory(Category category) {
         return this.categoryRepository.save(category);
     }
+
+    void deleteTask(Long id) {
+        this.categoryRepository.deleteById(id);
+    }
 }
