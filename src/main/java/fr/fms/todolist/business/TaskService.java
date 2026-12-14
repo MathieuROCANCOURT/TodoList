@@ -32,4 +32,8 @@ public class TaskService {
     Task saveTask(Task task) {
         return this.taskRepository.save(task);
     }
+
+    void deleteTask(Long id) {
+        this.taskRepository.deleteById(id);
+    }
 }
