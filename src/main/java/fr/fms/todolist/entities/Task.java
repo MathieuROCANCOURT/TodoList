@@ -1,13 +1,34 @@
 package fr.fms.todolist.entities;
 
-import jakarta.persistence.Entity;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import fr.fms.todolist.entities.Category;
+import java.time.LocalDate;
 
 @Entity
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class Task {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @NotBlank(message = "Le nom de la tâche est obligatoire.")
+    @Size(min = 1, max = 100, message = "Le nom de la tâche doit contenir entre 1 et 100 caractères.")
+    private String name;
+    @NotBlank(message = "La date butoir est obligatoire.")
+    @Future(message = "La date doit être aujourd'hui ou dans le future.")
+    private LocalDate date;
+    private String description;
+    @NotBlank(message = "La progression doit être indiqué.")
+    @Min(value = 0, message = "La valeur de progression doit être au minimum à 0.")
+    @Max(value = 100, message = "La valeur de progression doit être au maximum à 0.")
+    private int progression;
+
+    @ManyToOne
+    private Category category;
 }
