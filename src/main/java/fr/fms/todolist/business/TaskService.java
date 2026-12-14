@@ -28,4 +28,8 @@ public class TaskService {
     Task getTaskById(Long id) {
         return this.taskRepository.findById(id).orElse(null);
     }
+
+    Task saveTask(Task task) {
+        return this.taskRepository.save(task);
+    }
 }
