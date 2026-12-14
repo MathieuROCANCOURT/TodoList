@@ -1,7 +1,10 @@
 package fr.fms.todolist.business;
 
 import fr.fms.todolist.dao.CategoryRepository;
+import fr.fms.todolist.entities.Category;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class CategoryService {
@@ -9,5 +12,9 @@ public class CategoryService {
 
     public CategoryService(CategoryRepository categoryRepository) {
         this.categoryRepository = categoryRepository;
+    }
+
+    List<Category> getAllCategories() {
+        return this.categoryRepository.findAll();
     }
 }
