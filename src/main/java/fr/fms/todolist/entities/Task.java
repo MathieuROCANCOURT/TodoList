@@ -6,7 +6,6 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import fr.fms.todolist.entities.Category;
 import java.time.LocalDate;
 
 @Entity
@@ -29,6 +28,7 @@ public class Task {
     @Max(value = 100, message = "La valeur de progression doit être au maximum à 0.")
     private int progression;
 
+    @NotBlank(message = "La tâche doit avoir une catégorie.")
     @ManyToOne
     private Category category;
 }
