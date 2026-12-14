@@ -7,7 +7,7 @@
     - le nom
     - la date butoir
     - la description (optionnelle)
-    - la catégorie (optionnelle)
+    - la catégorie
     - la progression (en pourcentage)
 * Permettre d'ajouter ou de supprimer des tâches
 * Mettre à jour des tâches
