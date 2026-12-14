@@ -13,4 +13,8 @@ public class TaskService {
     public TaskService(TaskRepository taskRepository) {
         this.taskRepository = taskRepository;
     }
+
+    List<Task> getAllTasks() {
+        return this.taskRepository.findAll();
+    }
 }
