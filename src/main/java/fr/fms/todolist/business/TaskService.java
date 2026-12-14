@@ -24,4 +24,8 @@ public class TaskService {
         }
         return this.taskRepository.searchTaskByNameContainingIgnoreCaseAndCategory_Id(keyword, categoryId);
     }
+
+    Task getTaskById(Long id) {
+        return this.taskRepository.findById(id).orElse(null);
+    }
 }
