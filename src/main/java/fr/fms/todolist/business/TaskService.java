@@ -1,7 +1,16 @@
 package fr.fms.todolist.business;
 
+import fr.fms.todolist.dao.TaskRepository;
+import fr.fms.todolist.entities.Task;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class TaskService {
+    private final TaskRepository taskRepository;
+
+    public TaskService(TaskRepository taskRepository) {
+        this.taskRepository = taskRepository;
+    }
 }
