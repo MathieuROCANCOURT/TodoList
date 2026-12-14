@@ -21,4 +21,8 @@ public class CategoryService {
     Category getCategoryById(Long id) {
         return this.categoryRepository.findById(id).orElse(null);
     }
+
+    Category saveCategory(Category category) {
+        return this.categoryRepository.save(category);
+    }
 }
