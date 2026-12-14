@@ -14,19 +14,19 @@ public class CategoryService {
         this.categoryRepository = categoryRepository;
     }
 
-    List<Category> getAllCategories() {
+    public List<Category> getAllCategories() {
         return this.categoryRepository.findAll();
     }
 
-    Category getCategoryById(Long id) {
+    public Category getCategoryById(Long id) {
         return this.categoryRepository.findById(id).orElse(null);
     }
 
-    Category saveCategory(Category category) {
+    public Category saveCategory(Category category) {
         return this.categoryRepository.save(category);
     }
 
-    void deleteTask(Long id) {
+    public void deleteTask(Long id) {
         this.categoryRepository.deleteById(id);
     }
 }
