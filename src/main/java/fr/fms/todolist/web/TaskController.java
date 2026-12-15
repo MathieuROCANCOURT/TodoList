@@ -41,4 +41,22 @@ public class TaskController {
 
         return "task";
     }
+
+    @PostMapping("/save_task")
+    public String saveArticle(@ModelAttribute("task") @Valid TaskDto taskDto, BindingResult bindingResult, Model model) {
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("categories", this.categoryService.getAllCategories());
+            return "task";
+        }
+
+        this.taskService.saveTask(new Task(
+                taskDto.getId(),
+                taskDto.getName(),
+                taskDto.getDate(),
+                taskDto.getDescription(),
+                taskDto.getProgress(),
+                this.categoryService.getCategoryById(taskDto.getCategoryId())
+        ));
+        return "redirect:/";
+    }
 }
