@@ -3,9 +3,14 @@ package fr.fms.todolist.web;
 import fr.fms.todolist.business.CategoryService;
 import fr.fms.todolist.business.TaskService;
 import fr.fms.todolist.dto.TaskDto;
+import fr.fms.todolist.entities.Task;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.time.LocalDate;
@@ -13,6 +18,9 @@ import java.time.ZoneId;
 
 @Controller
 public class TaskController {
+    private static final String TASKS_STRING = "tasks";
+    private static final String CATEGORIES_STRING = "categories";
+
     private final TaskService taskService;
     private final CategoryService categoryService;
 
@@ -25,18 +33,18 @@ public class TaskController {
     public String home(Model model,
                        @RequestParam(name = "keyword", defaultValue = "") String keyword,
                        @RequestParam(name = "categoryId", defaultValue = "0") long categoryId) {
-        model.addAttribute("tasks", this.taskService.searchTask(keyword, categoryId));
+        model.addAttribute(TASKS_STRING, this.taskService.searchTask(keyword, categoryId));
         model.addAttribute("keyword", keyword);
         model.addAttribute("categoryId", categoryId);
-        model.addAttribute("categories", this.categoryService.getAllCategories());
+        model.addAttribute(CATEGORIES_STRING, this.categoryService.getAllCategories());
 
-        return "tasks";
+        return TASKS_STRING;
     }
 
     @GetMapping("/add_task")
     public String addTask(Model model) {
         model.addAttribute("task", new TaskDto());
-        model.addAttribute("categories", this.categoryService.getAllCategories());
+        model.addAttribute(CATEGORIES_STRING, this.categoryService.getAllCategories());
         model.addAttribute("today", LocalDate.now(ZoneId.systemDefault()).toString());
 
         return "task";
@@ -45,7 +53,7 @@ public class TaskController {
     @PostMapping("/save_task")
     public String saveArticle(@ModelAttribute("task") @Valid TaskDto taskDto, BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
-            model.addAttribute("categories", this.categoryService.getAllCategories());
+            model.addAttribute(CATEGORIES_STRING, this.categoryService.getAllCategories());
             return "task";
         }
 
