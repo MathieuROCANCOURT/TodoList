@@ -19,16 +19,16 @@ public class Task {
     @NotBlank(message = "Le nom de la tâche est obligatoire.")
     @Size(min = 1, max = 100, message = "Le nom de la tâche doit contenir entre 1 et 100 caractères.")
     private String name;
-    @NotBlank(message = "La date butoir est obligatoire.")
+    @NotNull(message = "La date butoir est obligatoire.")
     @Future(message = "La date doit être aujourd'hui ou dans le future.")
     private LocalDate date;
     private String description;
-    @NotBlank(message = "La progression doit être indiqué.")
+    @NotNull(message = "La progression doit être indiqué.")
     @Min(value = 0, message = "La valeur de progression doit être au minimum à 0.")
     @Max(value = 100, message = "La valeur de progression doit être au maximum à 0.")
     private int progression;
 
-    @NotBlank(message = "La tâche doit avoir une catégorie.")
+    @NotNull(message = "La tâche doit avoir une catégorie.")
     @ManyToOne
     private Category category;
 }
