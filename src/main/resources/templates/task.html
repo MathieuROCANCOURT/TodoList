@@ -7,7 +7,7 @@
 </head>
 <body>
 <main layout:fragment="content">
-    <form th:action="@{/savetask}"
+    <form th:action="@{/save_task}"
           th:object="${task}"
           method="post"
           class="text-center">
@@ -31,7 +31,7 @@
             <label for="description" class="form-label">
                 Description
             </label>
-            <textarea id="description" type="text" class="form-control" th:field="*{description}"
+            <textarea id="description" class="form-control" th:field="*{description}"
                       placeholder="Plus de détail"></textarea>
             <div class="invalid-feedback" th:errors="*{description}"></div>
         </div>
