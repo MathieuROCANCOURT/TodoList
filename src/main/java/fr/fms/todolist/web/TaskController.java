@@ -44,6 +44,24 @@ public class TaskController {
         return TASKS_STRING;
     }
 
+    @GetMapping("/edit_task")
+    public String editArticle(@RequestParam("id") long id, Model model) {
+        Task task = this.taskService.getTaskById(id);
+
+        model.addAttribute("task", new TaskDto(
+                task.getId(),
+                task.getName(),
+                task.getDate(),
+                task.getDescription(),
+                task.getProgress(),
+                task.getCategory().getId())
+        );
+        model.addAttribute(CATEGORIES_STRING, this.categoryService.getAllCategories());
+        model.addAttribute("today", LocalDate.now(ZoneId.systemDefault()).toString());
+
+        return "task";
+    }
+
     @GetMapping("/add_task")
     public String addTask(Model model) {
         model.addAttribute("task", new TaskDto());
