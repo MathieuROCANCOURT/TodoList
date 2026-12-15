@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -67,6 +68,19 @@ public class TaskController {
                 taskDto.getProgress(),
                 this.categoryService.getCategoryById(taskDto.getCategoryId())
         ));
+        return "redirect:/";
+    }
+
+    @PostMapping("/delete_task")
+    public String deleteTask(@RequestParam("id") Long id,
+                                @RequestParam(name = KEYWORD_STRING, defaultValue = "") String keyword,
+                                @RequestParam(name = CATEGORY_ID_STRING, defaultValue = "0") long categoryId,
+                                RedirectAttributes redirectAttributes) {
+        this.taskService.deleteTask(id);
+
+        redirectAttributes.addAttribute(KEYWORD_STRING, keyword);
+        redirectAttributes.addAttribute(CATEGORY_ID_STRING, categoryId);
+
         return "redirect:/";
     }
 }
