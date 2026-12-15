@@ -65,7 +65,7 @@
                     <td th:text="${task.getProgress()}"></td>
                     <td th:text="${task.getDescription()}"></td>
                     <td>
-                        <form th:action="@{/delete}" method="post">
+                        <form th:action="@{/delete_task}" method="post">
                             <input type="hidden" name="id" th:value="${task.id}">
                             <input type="hidden" name="keyword" th:value="${keyword}">
                             <input type="hidden" name="categoryId" th:value="${categoryId}">
