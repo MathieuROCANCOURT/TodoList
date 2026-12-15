@@ -3,7 +3,7 @@
 
 **POUR LES UTILISATEURS DU SITE, l'application permet:**
 
-* Afficher les tâches sur le site qui sont:
+* Afficher les tâches sur le site qui est:
     - le nom
     - la date butoir
     - la description (optionnelle)
