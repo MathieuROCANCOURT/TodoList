@@ -22,6 +22,7 @@ public class TaskController {
                        @RequestParam(name = "keyword", defaultValue = "") String keyword,
                        @RequestParam(name = "categoryId", defaultValue = "0") long categoryId) {
         model.addAttribute("tasks", this.taskService.searchTask(keyword, categoryId));
+        model.addAttribute("keyword", keyword);
         model.addAttribute("categoryId", categoryId);
         model.addAttribute("categories", this.categoryService.getAllCategories());
 
