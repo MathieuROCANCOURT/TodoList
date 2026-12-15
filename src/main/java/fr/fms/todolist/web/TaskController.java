@@ -20,6 +20,8 @@ import java.time.ZoneId;
 public class TaskController {
     private static final String TASKS_STRING = "tasks";
     private static final String CATEGORIES_STRING = "categories";
+    private static final String KEYWORD_STRING = "keyword";
+    private static final String CATEGORY_ID_STRING = "categoryId";
 
     private final TaskService taskService;
     private final CategoryService categoryService;
@@ -31,11 +33,11 @@ public class TaskController {
 
     @GetMapping("/")
     public String home(Model model,
-                       @RequestParam(name = "keyword", defaultValue = "") String keyword,
-                       @RequestParam(name = "categoryId", defaultValue = "0") long categoryId) {
+                       @RequestParam(name = KEYWORD_STRING, defaultValue = "") String keyword,
+                       @RequestParam(name = CATEGORY_ID_STRING, defaultValue = "0") long categoryId) {
         model.addAttribute(TASKS_STRING, this.taskService.searchTask(keyword, categoryId));
-        model.addAttribute("keyword", keyword);
-        model.addAttribute("categoryId", categoryId);
+        model.addAttribute(KEYWORD_STRING, keyword);
+        model.addAttribute(CATEGORY_ID_STRING, categoryId);
         model.addAttribute(CATEGORIES_STRING, this.categoryService.getAllCategories());
 
         return TASKS_STRING;
