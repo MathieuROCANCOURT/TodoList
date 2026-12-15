@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Nos tâches</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <div class="card btb-dir border-0 shadow-sm">
+        <div class="card-body p-3 p-sm-4">
+            <h2 class="h6 mb-3">Liste des tâches</h2>
+            <form th:action="@{/}" method="get">
+                <div class="row g-2 mb-2">
+                    <div class="col-sm-7">
+                        <div class="input-group">
+                            <button type="submit" class="btn btn-outline-primary">
+                                🔍
+                            </button>
+                            <input type="search"
+                                   name="keyword"
+                                   class="form-control"
+                                   placeholder="Rechercher une tâche..."
+                                   th:value="${keyword}"
+                                   aria-label="Recherche tâche"
+                                   autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="col-sm-5">
+                        <label for="categoryId" class="visually-hidden">Catégorie</label>
+                        <select class="form-select"
+                                id="categoryId"
+                                name="categoryId"
+                                onchange="this.form.submit()">
+                            <option value="0"
+                                    th:selected="${categoryId == 0}">Tous les catégories
+                            </option>
+                            <option th:each="category: ${categories}"
+                                    th:value="${category.getId()}"
+                                    th:text="${category.getName()}"
+                                    th:selected="${category.getId() == categoryId}"
+                            >
+                            </option>
+                        </select>
+                    </div>
+                </div>
+            </form>
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-secondary">
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Nom</th>
+                    <th scope="col" aria-sort="ascending">Date butoire</th>
+                    <th scope="col">Progression</th>
+                    <th scope="col">Description</th>
+                    <th></th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody class="table-group-divider ">
+                <tr th:each="task : ${tasks}">
+                    <td th:text="${task.getId()}"></td>
+                    <td th:text="${task.getName()}"></td>
+                    <td th:text="${task.getDate()}"></td>
+                    <td th:text="${task.getProgress()}"></td>
+                    <td th:text="${task.getDescription()}"></td>
+                    <td>
+                        <form th:action="@{/delete}" method="post">
+                            <input type="hidden" name="id" th:value="${task.id}">
+                            <input type="hidden" name="keyword" th:value="${keyword}">
+                            <input type="hidden" name="categoryId" th:value="${categoryId}">
+                            <button type="submit" class="btn btn-danger btn-rounded" aria-label="Delete">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                    <td>
+                        <form th:action="@{/edittask}" method="get">
+                            <input type="hidden" name="id" th:value="${task.getId()}">
+                            <button type="submit" class="btn btn-info btn-rounded" aria-label="Edit">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>
