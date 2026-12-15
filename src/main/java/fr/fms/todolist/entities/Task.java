@@ -25,7 +25,7 @@ public class Task {
     private String description;
     @NotNull(message = "La progression doit être indiqué.")
     @Min(value = 0, message = "La valeur de progression doit être au minimum à 0.")
-    @Max(value = 100, message = "La valeur de progression doit être au maximum à 0.")
+    @Max(value = 100, message = "La valeur de progression doit être au maximum à 100.")
     private int progress;
 
     @NotNull(message = "La tâche doit avoir une catégorie.")
