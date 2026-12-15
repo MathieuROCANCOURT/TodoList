@@ -2,10 +2,14 @@ package fr.fms.todolist.web;
 
 import fr.fms.todolist.business.CategoryService;
 import fr.fms.todolist.business.TaskService;
+import fr.fms.todolist.dto.TaskDto;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import java.time.LocalDate;
+import java.time.ZoneId;
 
 @Controller
 public class TaskController {
@@ -27,5 +31,14 @@ public class TaskController {
         model.addAttribute("categories", this.categoryService.getAllCategories());
 
         return "tasks";
+    }
+
+    @GetMapping("/add_task")
+    public String addTask(Model model) {
+        model.addAttribute("task", new TaskDto());
+        model.addAttribute("categories", this.categoryService.getAllCategories());
+        model.addAttribute("today", LocalDate.now(ZoneId.systemDefault()).toString());
+
+        return "task";
     }
 }
