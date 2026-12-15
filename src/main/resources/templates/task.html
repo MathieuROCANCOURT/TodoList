@@ -24,7 +24,7 @@
             <label for="date" class="form-label">
                 Date butoir
             </label>
-            <input id="date" type="date" class="form-control" data-mdb-inline="true" th:min="${today}" th:field="*{date}"/>
+            <input id="date" type="date" class="form-control" data-mdb-inline="true" th:value="*{date}" th:min="${today}" th:field="*{date}"/>
             <div class="invalid-feedback" th:errors="*{date}"></div>
         </div>
         <div class="form-group">
