@@ -54,6 +54,12 @@ public class TaskService {
         return this.taskRepository.findById(id).orElse(null);
     }
 
+    /**
+     * Save the task in database.
+     *
+     * @param task Task to save in database.
+     * @return Task save or throws.
+     */
     public Task saveTask(Task task) {
         return this.taskRepository.save(task);
     }
