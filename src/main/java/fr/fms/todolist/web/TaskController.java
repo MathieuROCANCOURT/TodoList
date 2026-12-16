@@ -46,7 +46,13 @@ public class TaskController {
      */
     private static final String CATEGORY_ID_STRING = "categoryId";
 
+    /**
+     * Service where permit to make request on database with tasks.
+     */
     private final TaskService taskService;
+    /**
+     * Service where permit to make request on database with categories.
+     */
     private final CategoryService categoryService;
 
     public TaskController(TaskService taskService, CategoryService categoryService) {
