@@ -4,6 +4,7 @@ import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 
@@ -18,6 +19,7 @@ public class TaskDto {
     private String name;
     @NotNull(message = "La date butoir est obligatoire.")
     @Future(message = "La date doit être aujourd'hui ou dans le future.")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate date;
     private String description;
     @NotNull(message = "La progression doit être indiqué.")
