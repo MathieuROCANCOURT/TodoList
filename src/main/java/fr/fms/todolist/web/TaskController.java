@@ -66,6 +66,19 @@ public class TaskController {
         this.categoryService = categoryService;
     }
 
+    /**
+     * Home page where display all tasks with search by:
+     * <ul>
+     *     <li>task name</li>
+     *     <li>category</li>
+     *     <li>task name and category</li>
+     * </ul>
+     *
+     * @param model      Defines a holder for model attributes.
+     * @param keyword    Keyword to search by task name
+     * @param categoryId Category to search in task
+     * @return task.html file.
+     */
     @GetMapping("/")
     public String home(Model model,
                        @RequestParam(name = KEYWORD_STRING, defaultValue = "") String keyword,
