@@ -28,6 +28,28 @@
             <div class="invalid-feedback d-block" th:errors="*{date}"></div>
         </div>
         <div class="form-group">
+            <!--
+            Progress bar dynamic
+            https://getbootstrap.com/docs/5.3/forms/range/#output-value
+            -->
+            <label for="progress" class="form-label">Progression</label>
+            <input id="progress" type="range" class="form-progress w-100" min="0" max="100" step="1" th:field="*{progress}">
+            <output for="progress" id="rangeValue" th:value="*{progress + '%'}"></output>
+            <div class="invalid-feedback d-block" th:errors="*{progress}"></div>
+            <script>
+                // Modify value progress bar
+                const rangeInput = document.getElementById('progress');
+                const rangeOutput = document.getElementById('rangeValue');
+
+                // Set initial value
+                rangeOutput.textContent = rangeInput.value + '%';
+
+                rangeInput.addEventListener('input', function() {
+                    rangeOutput.textContent = this.value + '%';
+                });
+            </script>
+        </div>
+        <div class="form-group">
             <label for="description" class="form-label">
                 Description
             </label>
