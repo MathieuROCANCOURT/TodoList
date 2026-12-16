@@ -39,37 +39,37 @@ Voici la liste des commandes qu'on peut utiliser avec gradle:
 
 Lancer l'application Spring Boot.
 ```bash
-gradlew bootRun
+./gradlew bootRun
 ```
 
 Lancer les tests de l'application Spring Boot.
 ```bash
-gradlew bootRun
+./gradlew bootTest
 ```
 
 Compiler et exécuter une archive jar avec les classes principales et leurs dépendances.
 ```bash
-gradlew bootJar
+./gradlew bootJar
 ```
 
 Compiler et tester le projet.
 ```bash
-gradlew build
+./gradlew build
 ```
 
 Supprimer le dossier `build`.
 ```bash
-gradlew clean
+./gradlew clean
 ```
 
 Générer la documentation Javadoc API pour les fonctionnalités principales.
 ```bash
-gradlew javadoc
+./gradlew javadoc
 ```
 
 Vérification des tests.
 ```bash
-gradlew test
+./gradlew test
 ```
 
 ## Construit avec
