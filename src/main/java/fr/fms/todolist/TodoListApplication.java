@@ -42,6 +42,11 @@ public class TodoListApplication implements CommandLineRunner {
         this.categoryService = categoryService;
     }
 
+    /**
+     * Start to launch the web application.
+     *
+     * @param args Input arguments from command line.
+     */
     static void main(String[] args) {
         SpringApplication.run(TodoListApplication.class, args);
     }
