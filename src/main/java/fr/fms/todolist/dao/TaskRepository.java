@@ -22,5 +22,12 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
      */
     List<Task> searchTaskByNameContainingIgnoreCase(String name);
 
+    /**
+     * Search all task containing the task name to ignore cases AND the category by ID.
+     *
+     * @param name Task name search.
+     * @param categoryId Category ID search.
+     * @return Tasks list.
+     */
     List<Task> searchTaskByNameContainingIgnoreCaseAndCategory_Id(String name, long categoryId);
 }
