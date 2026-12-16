@@ -1,3 +1,9 @@
+/**
+ * Create "To do list" web application and edit the tasks.
+ * The tasks can sorted by keyword and by category.
+ *
+ * @author: Mathieu ROCANCoURT
+ */
 package fr.fms.todolist;
 
 import fr.fms.todolist.business.CategoryService;
