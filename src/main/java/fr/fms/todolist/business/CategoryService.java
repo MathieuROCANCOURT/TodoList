@@ -16,6 +16,9 @@ import java.util.List;
  */
 @Service
 public class CategoryService {
+    /**
+     * Make SQL request to database in category table.
+     */
     private final CategoryRepository categoryRepository;
 
     public CategoryService(CategoryRepository categoryRepository) {
