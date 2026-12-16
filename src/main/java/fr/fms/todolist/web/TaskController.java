@@ -132,7 +132,7 @@ public class TaskController {
     }
 
     @PostMapping("/save_task")
-    public String saveArticle(@ModelAttribute("task") @Valid TaskDto taskDto, BindingResult bindingResult, Model model) {
+    public String saveTask(@ModelAttribute("task") @Valid TaskDto taskDto, BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
             model.addAttribute(CATEGORIES_STRING, this.categoryService.getAllCategories());
             return "task";
