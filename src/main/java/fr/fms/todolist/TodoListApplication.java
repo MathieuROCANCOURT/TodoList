@@ -2,7 +2,7 @@
  * Create "To do list" web application and edit the tasks.
  * The tasks can sorted by keyword and by category.
  *
- * @author: Mathieu ROCANCoURT
+ * @author: Mathieu ROCANCOURT
  */
 package fr.fms.todolist;
 
