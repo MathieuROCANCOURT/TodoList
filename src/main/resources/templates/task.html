@@ -14,7 +14,7 @@
         <div class="form-group">
             <input id="id" type="hidden" th:field="*{id}">
             <label for="name" class="form-label">
-                Nom de la tâche
+                Nom de la tâche <span class="text-danger">*</span>
             </label>
             <input id="name" type="text" class="form-control" th:field="*{name}" th:errorclass="is-invalid"
                    placeholder="Remplir les impôts">
@@ -22,7 +22,7 @@
         </div>
         <div class="form-group">
             <label for="date" class="form-label">
-                Date butoir
+                Date butoir <span class="text-danger">*</span>
             </label>
             <input id="date" type="date" class="form-control" data-mdb-inline="true" th:value="*{date}" th:min="${today}" th:field="*{date}"/>
             <div class="invalid-feedback d-block" th:errors="*{date}"></div>
@@ -58,7 +58,7 @@
             <div class="invalid-feedback" th:errors="*{description}"></div>
         </div>
         <div class="form-group">
-            <label for="categoryId" class="form-label">Catégorie</label>
+            <label for="categoryId" class="form-label">Catégorie <span class="text-danger">*</span></label>
             <select class="form-select form-control"
                     id="categoryId"
                     name="categoryId"
@@ -69,6 +69,9 @@
                 >
                 </option>
             </select>
+        </div>
+        <div>
+            <span class="text-danger">*</span> :Champs requis.
         </div>
         <button type="submit" class="btn btn-primary btn-rounded d-block mx-auto mt-4">
             <i class="bi bi-floppy2"></i> Enregistrer
