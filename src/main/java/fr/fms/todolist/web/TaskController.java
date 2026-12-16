@@ -131,6 +131,14 @@ public class TaskController {
         return "task";
     }
 
+    /**
+     * Permit to save a task after user click on "Save" button in task.html file.
+     *
+     * @param taskDto       Task to get all values from form complete by user.
+     * @param bindingResult Check if the user inputs in the form.
+     * @param model         Defines a holder for model attributes.
+     * @return A URL redirection to "/" (tasks.html file).
+     */
     @PostMapping("/save_task")
     public String saveTask(@ModelAttribute("task") @Valid TaskDto taskDto, BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
