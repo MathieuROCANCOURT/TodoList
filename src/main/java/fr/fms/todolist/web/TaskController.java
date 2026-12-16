@@ -92,6 +92,8 @@ public class TaskController {
     }
 
     /**
+     * Permit to user to edit a task.
+     *
      * @param id    Task id to edit the task
      * @param model Defines a holder for model attributes.
      * @return task.html file.
