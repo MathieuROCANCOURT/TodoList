@@ -55,6 +55,12 @@ public class TaskController {
      */
     private final CategoryService categoryService;
 
+    /**
+     * Create constructor to make SQL request on tasks and categories with user request in HTML files.
+     *
+     * @param taskService     Service to make SQL request with tasks
+     * @param categoryService Service to make SQL request with categories.
+     */
     public TaskController(TaskService taskService, CategoryService categoryService) {
         this.taskService = taskService;
         this.categoryService = categoryService;
