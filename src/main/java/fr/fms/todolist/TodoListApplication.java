@@ -22,7 +22,13 @@ import java.time.LocalDate;
  */
 @SpringBootApplication
 public class TodoListApplication implements CommandLineRunner {
+    /**
+     * Service where permit to make request on database with tasks.
+     */
     private final TaskService taskService;
+    /**
+     * Service where permit to make request on database with categories.
+     */
     private final CategoryService categoryService;
 
     public TodoListApplication(TaskService taskService, CategoryService categoryService) {
