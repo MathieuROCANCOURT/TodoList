@@ -1,3 +1,8 @@
+/**
+ * Package Data Transfert Object where permit to get data and put on in form
+ *
+ * @author: Mathieu ROCANCOURT
+ */
 package fr.fms.todolist.dto;
 
 import jakarta.validation.constraints.*;
