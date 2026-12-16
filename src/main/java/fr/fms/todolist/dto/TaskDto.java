@@ -1,5 +1,5 @@
 /**
- * Package Data Transfert Object where permit to get data and put on in form
+ * Package Data Transfert Object where permit to get data and put on in database
  *
  * @author: Mathieu ROCANCOURT
  */
