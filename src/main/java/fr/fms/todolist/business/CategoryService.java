@@ -49,6 +49,12 @@ public class CategoryService {
         return this.categoryRepository.findById(id).orElse(null);
     }
 
+    /**
+     * Save a category in database.
+     *
+     * @param category The category to save in database.
+     * @return Category after save in database with an ID.
+     */
     public Category saveCategory(Category category) {
         return this.categoryRepository.save(category);
     }
