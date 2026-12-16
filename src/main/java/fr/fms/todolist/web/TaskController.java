@@ -17,6 +17,10 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.time.LocalDate;
 import java.time.ZoneId;
 
+/**
+ * Controller class to make operation on tasks and categories and make SQL requests.
+ * That permit to interact with HTML files and make redirection.
+ */
 @Controller
 public class TaskController {
     private static final String TASKS_STRING = "tasks";
