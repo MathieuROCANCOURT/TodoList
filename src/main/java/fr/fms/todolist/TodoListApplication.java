@@ -31,6 +31,12 @@ public class TodoListApplication implements CommandLineRunner {
      */
     private final CategoryService categoryService;
 
+    /**
+     * Create constructor to make SQL request to permit to create multiples tasks and categories in run method.
+     *
+     * @param taskService     Service to make SQL request with tasks
+     * @param categoryService Service to make SQL request with categories.
+     */
     public TodoListApplication(TaskService taskService, CategoryService categoryService) {
         this.taskService = taskService;
         this.categoryService = categoryService;
