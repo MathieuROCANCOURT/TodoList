@@ -13,6 +13,9 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 
+/**
+ * Task storage in database and edit the contraints.
+ */
 @Entity
 @Data
 @NoArgsConstructor
