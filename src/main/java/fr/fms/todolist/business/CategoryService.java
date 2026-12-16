@@ -39,6 +39,12 @@ public class CategoryService {
         return this.categoryRepository.findAll();
     }
 
+    /**
+     * Get a category from database with ID.
+     *
+     * @param id Category ID.
+     * @return A category or null if isn't exist in category table.
+     */
     public Category getCategoryById(Long id) {
         return this.categoryRepository.findById(id).orElse(null);
     }
