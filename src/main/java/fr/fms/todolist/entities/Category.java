@@ -22,14 +22,23 @@ import java.util.Collection;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Category {
+    /**
+     * Category identity where is generated l'ID.
+     */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    /**
+     * Category name necessary and contains between 1 and 100 characters.
+     */
     @NotNull(message = "Le nom de la catégorie est obligatoire")
     @Size(min = 1, max = 100, message = "Le nom doit contenir entre 1 et 100 caractères.")
     @Column(unique = true)
     private String name;
 
+    /**
+     * Articles associate to a category.
+     */
     @OneToMany(mappedBy = "category")
     private Collection<Task> tasks;
 }
