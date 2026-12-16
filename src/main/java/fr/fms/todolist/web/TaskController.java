@@ -157,6 +157,15 @@ public class TaskController {
         return "redirect:/";
     }
 
+    /**
+     * Permit to delete a task.
+     *
+     * @param id                 Task id.
+     * @param keyword            Keyword from search bar.
+     * @param categoryId         Category to search in task.
+     * @param redirectAttributes Defines a holder for model attributes with redirection.
+     * @return tasks.html file.
+     */
     @PostMapping("/delete_task")
     public String deleteTask(@RequestParam("id") Long id,
                              @RequestParam(name = KEYWORD_STRING, defaultValue = "") String keyword,
