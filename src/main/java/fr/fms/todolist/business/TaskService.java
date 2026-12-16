@@ -22,10 +22,6 @@ public class TaskService {
         this.taskRepository = taskRepository;
     }
 
-    public List<Task> getAllTasks() {
-        return this.taskRepository.findAll();
-    }
-
     public List<Task> searchTask(String keyword, Long categoryId) {
         if (categoryId == 0) {
             return this.taskRepository.searchTaskByNameContainingIgnoreCase(keyword);
