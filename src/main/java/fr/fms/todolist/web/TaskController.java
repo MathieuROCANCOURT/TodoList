@@ -92,7 +92,7 @@ public class TaskController {
     }
 
     @GetMapping("/edit_task")
-    public String editArticle(@RequestParam("id") long id, Model model) {
+    public String editTask(@RequestParam("id") long id, Model model) {
         Task task = this.taskService.getTaskById(id);
 
         model.addAttribute("task", new TaskDto(
