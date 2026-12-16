@@ -17,6 +17,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import java.time.LocalDate;
 
+/**
+ * Init program with create data to save in the database.
+ */
 @SpringBootApplication
 public class TodoListApplication implements CommandLineRunner {
     private final TaskService taskService;
