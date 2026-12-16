@@ -137,7 +137,7 @@ public class TaskController {
      * @param taskDto       Task to get all values from form complete by user.
      * @param bindingResult Check if the user inputs in the form.
      * @param model         Defines a holder for model attributes.
-     * @return A URL redirection to "/" (tasks.html file).
+     * @return A URL redirection to "/" (tasks.html file) or "/save_task" if wrong data in form.
      */
     @PostMapping("/save_task")
     public String saveTask(@ModelAttribute("task") @Valid TaskDto taskDto, BindingResult bindingResult, Model model) {
