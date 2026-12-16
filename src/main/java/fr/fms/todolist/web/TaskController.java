@@ -1,3 +1,9 @@
+/**
+ * This web package is the layer where after user make event on screen
+ * to interact with database and the web interface.
+ *
+ * @author: Mathieu ROCANCOURT
+ */
 package fr.fms.todolist.web;
 
 import fr.fms.todolist.business.CategoryService;
@@ -95,9 +101,9 @@ public class TaskController {
 
     @PostMapping("/delete_task")
     public String deleteTask(@RequestParam("id") Long id,
-                                @RequestParam(name = KEYWORD_STRING, defaultValue = "") String keyword,
-                                @RequestParam(name = CATEGORY_ID_STRING, defaultValue = "0") long categoryId,
-                                RedirectAttributes redirectAttributes) {
+                             @RequestParam(name = KEYWORD_STRING, defaultValue = "") String keyword,
+                             @RequestParam(name = CATEGORY_ID_STRING, defaultValue = "0") long categoryId,
+                             RedirectAttributes redirectAttributes) {
         this.taskService.deleteTask(id);
 
         redirectAttributes.addAttribute(KEYWORD_STRING, keyword);
