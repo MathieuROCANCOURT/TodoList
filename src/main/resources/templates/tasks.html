@@ -61,7 +61,11 @@
                 <tr th:each="task : ${tasks}">
                     <td th:text="${task.getId()}"></td>
                     <td th:text="${task.getName()}"></td>
-                    <td th:text="${task.getDate()}"></td>
+                    <!--
+                    Change format date to FR
+                    https://howtodoinjava.com/spring-boot/spring-boot-thymeleaf/#10-formatting-dates-and-numbers
+                    -->
+                    <td th:text="*{#temporals.format(task.getDate(), 'dd/MM/yyyy')}"></td>
                     <td th:text="${task.getProgress()}"></td>
                     <td th:text="${task.getDescription()}"></td>
                     <td>
