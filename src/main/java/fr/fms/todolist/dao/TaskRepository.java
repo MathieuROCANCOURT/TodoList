@@ -14,6 +14,12 @@ import java.util.List;
  * Task DAO with CRUD methods.
  */
 public interface TaskRepository extends JpaRepository<Task, Long> {
+    /**
+     * Search all task containing the task name to ignore cases.
+     *
+     * @param name Task name search.
+     * @return Tasks list.
+     */
     List<Task> searchTaskByNameContainingIgnoreCase(String name);
 
     List<Task> searchTaskByNameContainingIgnoreCaseAndCategory_Id(String name, long categoryId);
