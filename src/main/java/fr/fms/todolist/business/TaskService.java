@@ -44,6 +44,12 @@ public class TaskService {
         return this.taskRepository.searchTaskByNameContainingIgnoreCaseAndCategory_Id(keyword, categoryId);
     }
 
+    /**
+     * Get a task by this ID.
+     *
+     * @param id Task ID.
+     * @return The task or null if ID isn't in task table.
+     */
     public Task getTaskById(Long id) {
         return this.taskRepository.findById(id).orElse(null);
     }
