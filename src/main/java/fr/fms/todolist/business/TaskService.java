@@ -64,6 +64,11 @@ public class TaskService {
         return this.taskRepository.save(task);
     }
 
+    /**
+     * Delete a task in database by this ID.
+     *
+     * @param id Task ID.
+     */
     public void deleteTask(Long id) {
         this.taskRepository.deleteById(id);
     }
