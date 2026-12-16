@@ -17,10 +17,15 @@ import java.util.List;
 @Service
 public class TaskService {
     /**
-     * task service is used to personalize the request and personalize condition.
+     * Task service is used to personalize the request and personalize condition.
      */
     private final TaskRepository taskRepository;
 
+    /**
+     * Task service with his repository.
+     *
+     * @param taskRepository SQL request to database in task table
+     */
     public TaskService(TaskRepository taskRepository) {
         this.taskRepository = taskRepository;
     }
