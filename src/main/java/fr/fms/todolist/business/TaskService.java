@@ -30,6 +30,13 @@ public class TaskService {
         this.taskRepository = taskRepository;
     }
 
+    /**
+     * Search all tasks by task name contains the keyword or by keyword and category.
+     *
+     * @param keyword    Keyword to search in task name.
+     * @param categoryId Category ID to search or 0 is all categories.
+     * @return Tasks list.
+     */
     public List<Task> searchTask(String keyword, Long categoryId) {
         if (categoryId == 0) {
             return this.taskRepository.searchTaskByNameContainingIgnoreCase(keyword);
