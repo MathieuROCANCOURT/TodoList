@@ -30,6 +30,11 @@ public class CategoryService {
         this.categoryRepository = categoryRepository;
     }
 
+    /**
+     * Search all categories in database and return them in List.
+     *
+     * @return All categories from database.
+     */
     public List<Category> getAllCategories() {
         return this.categoryRepository.findAll();
     }
