@@ -21,6 +21,11 @@ public class CategoryService {
      */
     private final CategoryRepository categoryRepository;
 
+    /**
+     * Category service with his repository.
+     *
+     * @param categoryRepository SQL request to database in category table
+     */
     public CategoryService(CategoryRepository categoryRepository) {
         this.categoryRepository = categoryRepository;
     }
