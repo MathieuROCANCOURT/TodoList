@@ -77,7 +77,7 @@ public class TaskController {
      * @param model      Defines a holder for model attributes.
      * @param keyword    Keyword to search by task name
      * @param categoryId Category to search in task
-     * @return task.html file.
+     * @return tasks.html file.
      */
     @GetMapping("/")
     public String home(Model model,
