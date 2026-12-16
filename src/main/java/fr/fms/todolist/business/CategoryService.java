@@ -58,8 +58,4 @@ public class CategoryService {
     public Category saveCategory(Category category) {
         return this.categoryRepository.save(category);
     }
-
-    public void deleteTask(Long id) {
-        this.categoryRepository.deleteById(id);
-    }
 }
