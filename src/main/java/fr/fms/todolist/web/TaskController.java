@@ -91,6 +91,11 @@ public class TaskController {
         return TASKS_STRING;
     }
 
+    /**
+     * @param id    Task id to edit the task
+     * @param model Defines a holder for model attributes.
+     * @return task.html file.
+     */
     @GetMapping("/edit_task")
     public String editTask(@RequestParam("id") long id, Model model) {
         Task task = this.taskService.getTaskById(id);
