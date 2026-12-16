@@ -13,6 +13,9 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 
+/**
+ * Create a Data Transfert Object where permit to save in database a task.
+ */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
