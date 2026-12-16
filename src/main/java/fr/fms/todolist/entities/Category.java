@@ -14,6 +14,9 @@ import lombok.NoArgsConstructor;
 
 import java.util.Collection;
 
+/**
+ * Category storage in database and edit the contraints.
+ */
 @Entity
 @Data
 @NoArgsConstructor
