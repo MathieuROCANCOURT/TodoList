@@ -29,9 +29,21 @@ import java.time.ZoneId;
  */
 @Controller
 public class TaskController {
+    /**
+     * Direction to tasks.html from /resources/templates/.
+     */
     private static final String TASKS_STRING = "tasks";
+    /**
+     * Attribute name to pass in model to get all categories.
+     */
     private static final String CATEGORIES_STRING = "categories";
+    /**
+     * Attribute name to pass in model to get keyword to search in task name.
+     */
     private static final String KEYWORD_STRING = "keyword";
+    /**
+     * Attribute name to pass in model to get the category id to search the task is this category and delete a task.
+     */
     private static final String CATEGORY_ID_STRING = "categoryId";
 
     private final TaskService taskService;
