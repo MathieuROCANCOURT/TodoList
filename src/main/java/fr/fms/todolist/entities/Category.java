@@ -1,3 +1,8 @@
+/**
+ * Entities link to the database.
+ *
+ * @author: Mathieu ROCANCOURT
+ */
 package fr.fms.todolist.entities;
 
 import jakarta.persistence.*;
