@@ -11,6 +11,9 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+/**
+ * Category service is used to personalize the request and personalize condition.
+ */
 @Service
 public class CategoryService {
     private final CategoryRepository categoryRepository;
