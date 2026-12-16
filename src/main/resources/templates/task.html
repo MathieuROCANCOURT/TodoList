@@ -27,7 +27,7 @@
             <input id="date" type="date" class="form-control" data-mdb-inline="true" th:value="*{date}" th:min="${today}" th:field="*{date}"/>
             <div class="invalid-feedback d-block" th:errors="*{date}"></div>
         </div>
-        <div class="form-group">
+        <div class="form-group" th:classappend="${task.id == null} ? 'd-none'">
             <!--
             Progress bar dynamic
             https://getbootstrap.com/docs/5.3/forms/range/#output-value
