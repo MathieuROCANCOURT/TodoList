@@ -52,6 +52,11 @@ public class TodoListApplication implements CommandLineRunner {
     }
 
 
+    /**
+     * Create categories and tasks in database.
+     *
+     * @param args incoming main method arguments.
+     */
     @Override
     public void run(String @NonNull ... args) {
         Category cleaner = this.categoryService.saveCategory(new Category(null, "Ménage", null));
