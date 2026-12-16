@@ -114,6 +114,12 @@ public class TaskController {
         return "task";
     }
 
+    /**
+     * Permit to user to add a task.
+     *
+     * @param model Defines a holder for model attributes.
+     * @return task.html file.
+     */
     @GetMapping("/add_task")
     public String addTask(Model model) {
         model.addAttribute("task", new TaskDto());
