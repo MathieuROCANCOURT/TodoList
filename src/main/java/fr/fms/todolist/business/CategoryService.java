@@ -1,3 +1,8 @@
+/**
+ * Personalize the method to make SQL request method and interact with web layer and dao layer.
+ *
+ * @author: Mathieu ROCANCOURT
+ */
 package fr.fms.todolist.business;
 
 import fr.fms.todolist.dao.CategoryRepository;
