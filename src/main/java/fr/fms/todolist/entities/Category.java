@@ -37,7 +37,7 @@ public class Category {
     private String name;
 
     /**
-     * Articles associate to a category.
+     * Tasks associate to a category.
      */
     @OneToMany(mappedBy = "category")
     private Collection<Task> tasks;
