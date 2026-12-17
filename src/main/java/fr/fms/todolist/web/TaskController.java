@@ -8,6 +8,7 @@ package fr.fms.todolist.web;
 
 import fr.fms.todolist.business.CategoryService;
 import fr.fms.todolist.business.TaskService;
+import fr.fms.todolist.dto.CategoryDto;
 import fr.fms.todolist.dto.TaskDto;
 import fr.fms.todolist.entities.Category;
 import fr.fms.todolist.entities.Task;
@@ -113,6 +114,7 @@ public class TaskController {
         );
         model.addAttribute(CATEGORIES_STRING, this.categoryService.getAllCategories());
         model.addAttribute("today", LocalDate.now(ZoneId.systemDefault()).toString());
+        model.addAttribute("category", new CategoryDto());
 
         return "task";
     }
@@ -128,6 +130,7 @@ public class TaskController {
         model.addAttribute("task", new TaskDto());
         model.addAttribute(CATEGORIES_STRING, this.categoryService.getAllCategories());
         model.addAttribute("today", LocalDate.now(ZoneId.systemDefault()).toString());
+        model.addAttribute("category", new CategoryDto());
 
         return "task";
     }
@@ -144,6 +147,7 @@ public class TaskController {
     public String saveTask(@ModelAttribute("task") @Valid TaskDto taskDto, BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
             model.addAttribute(CATEGORIES_STRING, this.categoryService.getAllCategories());
+            model.addAttribute("category", new CategoryDto());
             return "task";
         }
 
@@ -181,11 +185,25 @@ public class TaskController {
     }
 
     @PostMapping("/add_category")
-    public String addCategory(@RequestParam("categoryName") String categoryName) {
-        Category category = new Category(null, categoryName, null);
+    public String addCategory(@ModelAttribute("category") @Valid CategoryDto categoryDto,
+                              BindingResult bindingResult,
+                              @RequestParam(value = "taskId", required = false) Long taskId,
+                              Model model) {
+        if (bindingResult.hasErrors()) {
+            TaskDto taskDto;
+            if (taskId != null) {
+                Task task = this.taskService.getTaskById(taskId);
+                taskDto = new TaskDto(task.getId(), task.getName(), task.getDate(), task.getDescription(), task.getProgress(), task.getCategory().getId());
+            } else {
+                taskDto = new TaskDto();
+            }
+            model.addAttribute("task", taskDto);
 
-        this.categoryService.createCategory(category);
+            return taskId != null ? "redirect:/edit_task?id=" + taskId : "redirect:/add_task";
+        }
 
-        return "redirect:/add_task";
+        this.categoryService.createCategory(new Category(null, categoryDto.getName(), null));
+
+        return taskId != null ? "redirect:/edit_task?id=" + taskId : "redirect:/add_task";
     }
 }
