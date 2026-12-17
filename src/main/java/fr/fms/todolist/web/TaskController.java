@@ -47,6 +47,10 @@ public class TaskController {
      * Attribute name to pass in model to get the category id to search the task is this category and delete a task.
      */
     private static final String CATEGORY_ID_STRING = "categoryId";
+    /**
+     * Attribute name to pass in model to get a category.
+     */
+    private static final String CATEGORY_STRING = "category";
 
     /**
      * Service where permit to make request on database with tasks.
@@ -114,7 +118,7 @@ public class TaskController {
         );
         model.addAttribute(CATEGORIES_STRING, this.categoryService.getAllCategories());
         model.addAttribute("today", LocalDate.now(ZoneId.systemDefault()).toString());
-        model.addAttribute("category", new CategoryDto());
+        model.addAttribute(CATEGORY_STRING, new CategoryDto());
 
         return "task";
     }
@@ -130,7 +134,7 @@ public class TaskController {
         model.addAttribute("task", new TaskDto());
         model.addAttribute(CATEGORIES_STRING, this.categoryService.getAllCategories());
         model.addAttribute("today", LocalDate.now(ZoneId.systemDefault()).toString());
-        model.addAttribute("category", new CategoryDto());
+        model.addAttribute(CATEGORY_STRING, new CategoryDto());
 
         return "task";
     }
@@ -147,7 +151,7 @@ public class TaskController {
     public String saveTask(@ModelAttribute("task") @Valid TaskDto taskDto, BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
             model.addAttribute(CATEGORIES_STRING, this.categoryService.getAllCategories());
-            model.addAttribute("category", new CategoryDto());
+            model.addAttribute(CATEGORY_STRING, new CategoryDto());
             return "task";
         }
 
@@ -184,8 +188,8 @@ public class TaskController {
         return "redirect:/";
     }
 
-    @PostMapping("/add_category")
-    public String addCategory(@ModelAttribute("category") @Valid CategoryDto categoryDto,
+    @PostMapping("/add_" + CATEGORY_STRING)
+    public String addCategory(@ModelAttribute(CATEGORY_STRING) @Valid CategoryDto categoryDto,
                               BindingResult bindingResult,
                               @RequestParam(value = "taskId", required = false) Long taskId,
                               Model model) {
