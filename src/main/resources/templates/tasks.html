@@ -10,6 +10,7 @@
     <div class="card btb-dir border-0 shadow-sm">
         <div class="card-body p-3 p-sm-4">
             <h2 class="h6 mb-3">Mes tâches</h2>
+            <!-- Form to search keyword by task name and by category-->
             <form th:action="@{/}" method="get">
                 <div class="row g-2 mb-2">
                     <div class="col-sm-7">
@@ -45,6 +46,7 @@
                     </div>
                 </div>
             </form>
+            <!-- Tasks table with date associates -->
             <table class="table table-hover align-middle mb-0">
                 <thead class="table-secondary">
                 <tr>
@@ -66,7 +68,7 @@
                     https://howtodoinjava.com/spring-boot/spring-boot-thymeleaf/#10-formatting-dates-and-numbers
                     -->
                     <td th:text="*{#temporals.format(task.getDate(), 'dd/MM/yyyy')}"></td>
-                    <td th:text="${task.getProgress()}"></td>
+                    <td th:text="${task.getProgress() + '%'}"></td>
                     <td th:text="${task.getDescription()}"></td>
                     <td>
                         <form th:action="@{/delete_task}" method="post">
