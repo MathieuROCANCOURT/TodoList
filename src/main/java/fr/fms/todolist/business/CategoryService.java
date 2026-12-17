@@ -30,6 +30,10 @@ public class CategoryService {
         this.categoryRepository = categoryRepository;
     }
 
+    public void createCategory(Category category) {
+        this.categoryRepository.save(category);
+    }
+
     /**
      * Search all categories in database and return them in List.
      *
