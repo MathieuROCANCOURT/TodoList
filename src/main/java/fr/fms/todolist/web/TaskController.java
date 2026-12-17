@@ -9,6 +9,7 @@ package fr.fms.todolist.web;
 import fr.fms.todolist.business.CategoryService;
 import fr.fms.todolist.business.TaskService;
 import fr.fms.todolist.dto.TaskDto;
+import fr.fms.todolist.entities.Category;
 import fr.fms.todolist.entities.Task;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
@@ -177,5 +178,14 @@ public class TaskController {
         redirectAttributes.addAttribute(CATEGORY_ID_STRING, categoryId);
 
         return "redirect:/";
+    }
+
+    @PostMapping("/add_category")
+    public String addCategory(@RequestParam("categoryName") String categoryName) {
+        Category category = new Category(null, categoryName, null);
+
+        this.categoryService.createCategory(category);
+
+        return "redirect:/add_task";
     }
 }
