@@ -78,16 +78,18 @@
         </button>
     </form>
 
-    <form th:action="@{/add_category}" method="post">
+    <form th:action="@{/add_category}" th:object="${category}" method="post" class="text-center mt-5">
+        <input type="hidden" name="taskId" th:if="${task.id != null}" th:value="${task.id}">
         <div class="form-group">
-            <label for="categoryName" class="form-label">Création d'une catégorie</label>
-            <input id="categoryName" type="text" name="categoryName" th:value="${categoryName}">
-            <button type="submit" class="btn btn-secondary btn-rounded">
-                <i class="bi bi-plus-square"></i> Ajouter catégorie
-            </button>
+            <label for="category" class="form-label">Création d'une catégorie</label>
+            <input id="category" type="text" class="form-control" th:field="*{name}" th:id="name_category"
+                   th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{name}"></div>
         </div>
+        <button type="submit" class="btn btn-success btn-rounded d-block mx-auto mt-4">
+            <i class="bi bi-plus-square"></i> Ajouter catégorie
+        </button>
     </form>
 </main>
-
 </body>
 </html>
