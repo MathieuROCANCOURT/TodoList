@@ -77,6 +77,16 @@
             <i class="bi bi-floppy2"></i> Enregistrer
         </button>
     </form>
+
+    <form th:action="@{/add_category}" method="post">
+        <div class="form-group">
+            <label for="categoryName" class="form-label">Création d'une catégorie</label>
+            <input id="categoryName" type="text" name="categoryName" th:value="${categoryName}">
+            <button type="submit" class="btn btn-secondary btn-rounded">
+                <i class="bi bi-plus-square"></i> Ajouter catégorie
+            </button>
+        </div>
+    </form>
 </main>
 
 </body>
