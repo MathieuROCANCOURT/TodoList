@@ -112,13 +112,27 @@
         </div>
     </div>
     <script>
-        document.querySelectorAll('.task-card').forEach(card =>
-            card.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', card.dataset.id)));
+        document.querySelectorAll('.task-card').forEach(card => {
+            card.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', card.dataset.id));
+        });
 
         document.querySelectorAll('.dropzone').forEach(zone => {
-            zone.addEventListener('dragover', e => e.preventDefault());
+            zone.addEventListener('dragover', e => {
+                e.preventDefault();
+                zone.style.backgroundColor = 'rgb(128 42 172 / 0.65)';
+            });
+
+            zone.addEventListener('dragleave', e => {
+                // ignore the event fired when moving onto a child element
+                if (!zone.contains(e.relatedTarget)) {
+                    zone.style.backgroundColor = '';
+                }
+            });
+
             zone.addEventListener('drop', e => {
                 e.preventDefault();
+                zone.style.backgroundColor = '';
+
                 const id = e.dataTransfer.getData('text/plain');
                 const card = document.querySelector(`.task-card[data-id="${id}"]`);
                 let progress = Number(zone.dataset.progress);
