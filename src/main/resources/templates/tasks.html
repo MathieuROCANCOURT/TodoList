@@ -49,7 +49,7 @@
             <!-- Tasks table with 3 categories: To Do, In progress, Done-->
             <div class="row g-3 mt-2">
                 <div class="col-md-4">
-                    <h3 class="text-center">À faire</h3>
+                    <h5 class="text-center">À faire</h5>
                     <div class="dropzone bg-body-tertiary rounded p-2 min-vh-50" data-progress="0"
                          style="min-height: 300px">
                         <th:block th:each="task : ${tasks}" th:if="${task.getProgress() == 0}">
@@ -58,15 +58,16 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <h3 class="text-center">En cours</h3>
+                    <h5 class="text-center">En cours</h5>
                     <div class="dropzone bg-body-tertiary rounded p-2" data-progress="5" style="min-height: 300px">
-                        <th:block th:each="task : ${tasks}" th:if="${task.getProgress() > 0 and task.getProgress() < 100}">
+                        <th:block th:each="task : ${tasks}"
+                                  th:if="${task.getProgress() > 0 and task.getProgress() < 100}">
                             <div th:replace="~{::card(${task})}"></div>
                         </th:block>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <h3 class="text-center">Terminé</h3>
+                    <h5 class="text-center">Terminé</h5>
                     <div class="dropzone bg-body-tertiary rounded p-2" data-progress="100" style="min-height: 300px">
                         <th:block th:each="task : ${tasks}" th:if="${task.getProgress() == 100}">
                             <div th:replace="~{::card(${task})}"></div>
@@ -88,7 +89,8 @@
                         <small class="text-secondary" th:text="${task.getCategory().getName()}"></small>
                         <p class="mb-1 small" th:text="${task.description}"></p>
                         <div class="progress mb-2" style="height: 14pt">
-                            <div class="progress-bar" th:text="${task.getProgress() + '%'}" th:style="|width: ${task.getProgress()}%|"></div>
+                            <div class="progress-bar" th:text="${task.getProgress() + '%'}"
+                                 th:style="|width: ${task.getProgress()}%|"></div>
                         </div>
                         <div class="d-flex gap-1">
                             <form th:action="@{/edit_task}" method="get">
