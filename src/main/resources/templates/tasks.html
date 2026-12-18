@@ -46,51 +46,67 @@
                     </div>
                 </div>
             </form>
-            <!-- Tasks table with date associates -->
-            <table class="table table-hover align-middle mb-0">
-                <thead class="table-secondary">
-                <tr>
-                    <th scope="col">ID</th>
-                    <th scope="col">Nom</th>
-                    <th scope="col" aria-sort="ascending">Date butoir</th>
-                    <th scope="col">Progression</th>
-                    <th scope="col">Description</th>
-                    <th></th>
-                    <th></th>
-                </tr>
-                </thead>
-                <tbody class="table-group-divider ">
-                <tr th:each="task : ${tasks}">
-                    <td th:text="${task.getId()}"></td>
-                    <td th:text="${task.getName()}"></td>
-                    <!--
-                    Change format date to FR
-                    https://howtodoinjava.com/spring-boot/spring-boot-thymeleaf/#10-formatting-dates-and-numbers
-                    -->
-                    <td th:text="*{#temporals.format(task.getDate(), 'dd/MM/yyyy')}"></td>
-                    <td th:text="${task.getProgress() + '%'}"></td>
-                    <td th:text="${task.getDescription()}"></td>
-                    <td>
-                        <form th:action="@{/delete_task}" method="post">
-                            <input type="hidden" name="id" th:value="${task.id}">
-                            <input type="hidden" name="keyword" th:value="${keyword}">
-                            <input type="hidden" name="categoryId" th:value="${categoryId}">
-                            <button type="submit" class="btn btn-danger btn-rounded" aria-label="Delete">
-                                <i class="bi bi-trash"></i>
-                            </button>
-                        </form>
-                    </td>
-                    <td>
-                        <form th:action="@{/edit_task}" method="get">
-                            <input type="hidden" name="id" th:value="${task.getId()}">
-                            <button type="submit" class="btn btn-info btn-rounded" aria-label="Edit">
-                                <i class="bi bi-pencil"></i>
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-                </tbody>
-            </table>
+            <!-- Tasks table with 3 categories: To Do, In progress, Done-->
+            <div class="row g-3 mt-2">
+                <div class="col-md-4">
+                    <h3 class="text-center">À faire</h3>
+                    <div class="dropzone bg-body-tertiary rounded p-2 min-vh-50" data-progress="0"
+                         style="min-height: 300px">
+                        <th:block th:each="task : ${tasks}" th:if="${task.getProgress() == 0}">
+                            <div th:replace="~{::card(${task})}"></div>
+                        </th:block>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="text-center">En cours</h3>
+                    <div class="dropzone bg-body-tertiary rounded p-2" data-progress="5" style="min-height: 300px">
+                        <th:block th:each="task : ${tasks}" th:if="${task.getProgress() > 0 and task.getProgress() < 100}">
+                            <div th:replace="~{::card(${task})}"></div>
+                        </th:block>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="text-center">Terminé</h3>
+                    <div class="dropzone bg-body-tertiary rounded p-2" data-progress="100" style="min-height: 300px">
+                        <th:block th:each="task : ${tasks}" th:if="${task.getProgress() == 100}">
+                            <div th:replace="~{::card(${task})}"></div>
+                        </th:block>
+                    </div>
+                </div>
+            </div>
+
+            <!-- One task card -->
+            <th:block th:remove="all">
+                <div th:fragment="card(task)" class="card mb-2 shadow-sm task-card" draggable="true"
+                     th:attr="data-id=${task.getId()},data-progress=${task.getProgress()}">
+                    <div class="card-body p-2">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <strong th:text="${task.getName()}"></strong>
+                            <small class="text-secondary"
+                                   th:text="${#temporals.format(task.getDate(), 'dd/MM/yyyy')}"></small>
+                        </div>
+                        <small class="text-secondary" th:text="${task.getCategory().getName()}"></small>
+                        <p class="mb-1 small" th:text="${task.description}"></p>
+                        <div class="progress mb-2" style="height: 14pt">
+                            <div class="progress-bar" th:text="${task.getProgress() + '%'}" th:style="|width: ${task.getProgress()}%|"></div>
+                        </div>
+                        <div class="d-flex gap-1">
+                            <form th:action="@{/edit_task}" method="get">
+                                <input type="hidden" name="id" th:value="${task.getId()}">
+                                <button type="submit" class="btn btn-info btn-sm" aria-label="Edit"><i
+                                        class="bi bi-pencil"></i></button>
+                            </form>
+                            <form th:action="@{/delete_task}" method="post">
+                                <input type="hidden" name="id" th:value="${task.getId()}">
+                                <input type="hidden" name="keyword" th:value="${keyword}">
+                                <input type="hidden" name="categoryId" th:value="${categoryId}">
+                                <button type="submit" class="btn btn-danger btn-sm" aria-label="Delete"><i
+                                        class="bi bi-trash"></i></button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </th:block>
         </div>
     </div>
 </main>
