@@ -37,7 +37,6 @@ public class Task {
      * Task deadline where isn't to be null.
      */
     @NotNull(message = "La date butoir est obligatoire.")
-    @Future(message = "La date doit être aujourd'hui ou dans le future.")
     private LocalDate date;
     /**
      * Task description where can be null.
