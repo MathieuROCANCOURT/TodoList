@@ -109,6 +109,30 @@
             </th:block>
         </div>
     </div>
+    <script>
+        document.querySelectorAll('.task-card').forEach(card =>
+            card.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', card.dataset.id)));
+
+        document.querySelectorAll('.dropzone').forEach(zone => {
+            zone.addEventListener('dragover', e => e.preventDefault());
+            zone.addEventListener('drop', e => {
+                e.preventDefault();
+                const id = e.dataTransfer.getData('text/plain');
+                const card = document.querySelector(`.task-card[data-id="${id}"]`);
+                let progress = Number(zone.dataset.progress);
+                const current = Number(card.dataset.progress);
+
+                // keep the value in "En cours"
+                if (progress === 5 && current > 0 && current < 100) progress = current;
+                // URL encoded form data: https://www.baeldung.com/spring-url-encoded-form-data
+                fetch('/move_task', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                    body: new URLSearchParams({id, progress})
+                }).then(() => location.reload());
+            });
+        });
+    </script>
 </main>
 </body>
 </html>
