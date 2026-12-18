@@ -16,10 +16,7 @@ import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalDate;
@@ -95,6 +92,14 @@ public class TaskController {
         model.addAttribute(CATEGORIES_STRING, this.categoryService.getAllCategories());
 
         return TASKS_STRING;
+    }
+
+    @PostMapping("/move_task")
+    @ResponseBody
+    public void moveTask(@RequestParam("id") long id, @RequestParam("progress") int progress) {
+        Task task = this.taskService.getTaskById(id);
+        this.taskService.saveTask(new Task(task.getId(), task.getName(), task.getDate(),
+                task.getDescription(), progress, task.getCategory()));
     }
 
     /**
