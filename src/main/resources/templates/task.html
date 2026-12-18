@@ -10,7 +10,7 @@
     <form th:action="@{/save_task}"
           th:object="${task}"
           method="post"
-          class="text-center">
+          class="text-center task">
         <div class="form-group">
             <input id="id" type="hidden" th:field="*{id}">
             <label for="name" class="form-label">
@@ -78,7 +78,7 @@
         </button>
     </form>
 
-    <form th:action="@{/add_category}" th:object="${category}" method="post" class="text-center mt-5">
+    <form th:action="@{/add_category}" th:object="${category}" method="post" class="text-center mt-4 addcategory">
         <input type="hidden" name="taskId" th:if="${task.id != null}" th:value="${task.id}">
         <div class="form-group">
             <label for="category" class="form-label">Création d'une catégorie</label>
