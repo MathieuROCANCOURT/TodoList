@@ -9,7 +9,7 @@
 <main layout:fragment="content">
     <div class="card btb-dir border-0 shadow-sm">
         <div class="card-body p-3 p-sm-4">
-            <h2 class="h6 mb-3">Mes tâches</h2>
+            <h2 class="h4 mb-3">Mes tâches</h2>
             <!-- Form to search keyword by task name and by category-->
             <form th:action="@{/}" method="get">
                 <div class="row g-2 mb-2">
@@ -50,7 +50,7 @@
             <div class="row g-3 mt-2">
                 <div class="col-md-4">
                     <h5 class="text-center">À faire</h5>
-                    <div class="dropzone bg-body-tertiary rounded p-2 min-vh-50" data-progress="0"
+                    <div class="dropzone rounded p-2 min-vh-50" data-progress="0"
                          style="min-height: 300px">
                         <th:block th:each="task : ${tasks}" th:if="${task.getProgress() == 0}">
                             <div th:replace="~{::card(${task})}"></div>
@@ -59,7 +59,7 @@
                 </div>
                 <div class="col-md-4">
                     <h5 class="text-center">En cours</h5>
-                    <div class="dropzone bg-body-tertiary rounded p-2" data-progress="5" style="min-height: 300px">
+                    <div class="dropzone rounded p-2" data-progress="5" style="min-height: 300px">
                         <th:block th:each="task : ${tasks}"
                                   th:if="${task.getProgress() > 0 and task.getProgress() < 100}">
                             <div th:replace="~{::card(${task})}"></div>
@@ -68,7 +68,7 @@
                 </div>
                 <div class="col-md-4">
                     <h5 class="text-center">Terminé</h5>
-                    <div class="dropzone bg-body-tertiary rounded p-2" data-progress="100" style="min-height: 300px">
+                    <div class="dropzone rounded p-2" data-progress="100" style="min-height: 300px">
                         <th:block th:each="task : ${tasks}" th:if="${task.getProgress() == 100}">
                             <div th:replace="~{::card(${task})}"></div>
                         </th:block>
